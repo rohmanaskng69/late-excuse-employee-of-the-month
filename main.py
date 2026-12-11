@@ -17,6 +17,10 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
+    # Load-bearing: explicit 0644 right after writing, so the sealed grader
+    # (running as another user / under a strict umask) can read entry.txt.
+    # A 0600 output was server-rejected on run_completes before (SOL Tomorrow).
+    os.chmod(path, 0o644)
     print(f"Wrote {len(LINE)} characters to {path}")
 
 if __name__ == "__main__":
